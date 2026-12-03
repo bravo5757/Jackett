@@ -29,7 +29,7 @@ namespace Jackett.Common.Indexers.Definitions
             "PolishTracker is a POLISH Private Torrent Tracker for 0DAY / MOVIES / TV SERIES / GENERAL";
 
         public override string SiteLink { get; protected set; } = "https://pte.nu/";
-        private string ApiUrl => "https://api-test.pte.nu/api/v1/";
+        private string ApiUrl => "https://api.pte.nu/api/v3";
         public override string Language => "pl-PL";
         public override string Type => "private";
 
@@ -150,7 +150,7 @@ namespace Jackett.Common.Indexers.Definitions
                 qc.Add("search", query.GetQueryString());
             }
 
-            var searchUrl = ApiUrl + "torrents?" + qc.GetQueryString();
+            var searchUrl = $"{ApiUrl}/torrents?{qc.GetQueryString()}";
             var response = await RequestWithCookiesAndRetryAsync(searchUrl, headers: GetAuthorizationHeaders());
             if (response.Status == HttpStatusCode.Unauthorized)
                 throw new Exception("401 Unauthorized");
@@ -192,7 +192,7 @@ namespace Jackett.Common.Indexers.Definitions
                         Grabs = resultTorrent.completed,
                         PublishDate = DateTime.Parse(resultTorrent.added),
                         Size = resultTorrent.size,
-                        Link = new Uri($"{ApiUrl}download/{resultTorrent.id}"),
+                        Link = new Uri($"{ApiUrl}/torrents/{resultTorrent.id}/download"),
                         Subs = resultTorrent.tags?.Contains("PLSUB") == true ? new[] { "Polish" } : new List<string>()
                     };
                     releases.Add(release);
