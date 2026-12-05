@@ -200,8 +200,8 @@ namespace Jackett.Common.Indexers.Definitions
             }
             catch (Exception ex)
             {
-                OnParseError(response.ContentString, ex);
                 OnParseError(searchUrl, ex);
+                OnParseError(response.ContentString, ex);
             }
 
             return releases;
