@@ -130,7 +130,7 @@ namespace Jackett.Common.Indexers.Definitions
         {
             var releases = new List<ReleaseInfo>();
             var qc = new List<KeyValuePair<string, string>> { };
-            
+
             foreach (var cat in MapTorznabCapsToTrackers(query))
             {
                 qc.Add("cat", cat);
