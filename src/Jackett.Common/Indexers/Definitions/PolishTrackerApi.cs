@@ -131,7 +131,7 @@ namespace Jackett.Common.Indexers.Definitions
             var releases = new List<ReleaseInfo>();
             var qc = new List<KeyValuePair<string, string>> { };
 
-            qc.Add("page_size", PageSize);
+            qc.Add("page_size", PageSize.ToString());
 
             foreach (var cat in MapTorznabCapsToTrackers(query))
             {
