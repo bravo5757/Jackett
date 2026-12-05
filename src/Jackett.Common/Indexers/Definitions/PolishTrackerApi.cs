@@ -73,8 +73,8 @@ namespace Jackett.Common.Indexers.Definitions
         {
             var caps = new TorznabCapabilities
             {
-                LimitsDefault = 50,
-                LimitsMax = 50,
+                LimitsDefault = PageSize,
+                LimitsMax = PageSize,
                 MovieSearchParams = new List<MovieSearchParam> { MovieSearchParam.Q, MovieSearchParam.ImdbId },
                 TvSearchParams =
                     new List<TvSearchParam>
@@ -130,6 +130,8 @@ namespace Jackett.Common.Indexers.Definitions
         {
             var releases = new List<ReleaseInfo>();
             var qc = new List<KeyValuePair<string, string>> { };
+
+            qc.Add("page_size", PageSize);
 
             foreach (var cat in MapTorznabCapsToTrackers(query))
             {
