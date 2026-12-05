@@ -33,8 +33,8 @@ namespace Jackett.Common.Indexers.Definitions
         public override string Language => "pl-PL";
         public override string Type => "private";
 
-        public override bool SupportsPagination => true;
-        public override int PageSize => 50;
+        public override bool SupportsPagination => false;
+        public override int PageSize => 100;
 
         public override TorznabCapabilities TorznabCaps => SetCapabilities();
 
@@ -130,12 +130,7 @@ namespace Jackett.Common.Indexers.Definitions
         {
             var releases = new List<ReleaseInfo>();
             var qc = new List<KeyValuePair<string, string>> { };
-            if (query.Limit > 0 && query.Offset > 0)
-            {
-                var page = query.Offset / 50 + 1;
-                qc.Add("tpage", page.ToString());
-            }
-
+            
             foreach (var cat in MapTorznabCapsToTrackers(query))
             {
                 qc.Add("cat", cat);
